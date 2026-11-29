@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macro Lab: decision trainer and tactics map for Deadlock</title>
+<meta name="description" content="Macro Lab is a free decision trainer and tactics map for Deadlock: every timer, lanes, hero pieces, scenarios to practise decisions, and a 3D hologram of the city built from your own install.">
+<meta name="theme-color" content="#050709">
+<meta property="og:title" content="Macro Lab: decision trainer for Deadlock">
+<meta property="og:description" content="Tactical map and decision trainer: timers, lanes, hero pieces, scenarios and a 3D city. Free for Windows.">
+<meta property="og:image" content="img/app-hero.webp">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/holoboard.svg" type="image/svg+xml">
+<link rel="icon" href="img/holoboard-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/holoboard-256.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="nav-brand" href="#top"><img src="img/holoboard-64.png" alt="" width="28" height="28">Macro Lab</a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#city">3D city</a>
+    <a href="#scenarios">Scenarios</a>
+    <a href="#features">Features</a>
+    <a href="#safe">Safety</a>
+  </nav>
+  <a class="btn btn-small" href="#download">Download</a>
+</header>
+
+<main id="top">
+  <!-- Hero: the product, then the app itself, tilted, settling flat as you scroll -->
+  <section class="hero scene" data-scene="hero">
+    <div class="hero-copy">
+      <img class="hero-icon" src="img/holoboard-256.png" alt="" width="104" height="104">
+      <p class="eyebrow">Decision trainer for Deadlock</p>
+      <h1>Macro Lab</h1>
+      <p class="tagline">See the fight before it happens.</p>
+      <p class="lede">A tactical map and decision trainer. Every timer, every lane, heroes you move like chess pieces, and a 3D hologram of the city.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Download for Windows</a>
+        <a class="btn btn-ghost" href="#city">See how it works</a>
+      </div>
+      <p class="meta"><span>Free</span><span>Version <b data-release="version">0.2.0</b></span><span data-release="size">157 MB</span><span>Windows 10 and 11</span></p>
+    </div>
+    <div class="hero-shot">
+      <div class="glow" aria-hidden="true"></div>
+      <figure class="frame">
+        <img src="img/app-hero.webp" alt="Macro Lab playing a scenario in the 3D city: a question card, arrows for each hero's move, and the next spawn timers." width="3200" height="1920" fetchpriority="high">
+      </figure>
+    </div>
+  </section>
+
+  <!-- A statement that lights up word by word as you scroll -->
+  <section class="statement scene" data-scene="words">
+    <p class="words">Spawn timers that count for you. Lanes you can read at a glance. Pieces you drag to show the play. And when you zoom in, the whole city rises in 3D.</p>
+  </section>
+
+  <!-- The scroll story: the same spot as a map, a floor plan, then the city -->
+  <section class="story scene" id="city" data-scene="story">
+    <div class="story-pin">
+      <div class="story-copy">
+        <p class="eyebrow">Zoom in</p>
+        <h2 class="story-title">From map<br>to hologram.</h2>
+        <ol class="story-steps">
+          <li class="on"><b>The whole map.</b> Every objective, camp, crate and lane, with live timers on each.</li>
+          <li><b>Detail floods in.</b> Walls, obstacles, tanks and bridges, drawn from the real level.</li>
+          <li><b>Then it tilts into 3D.</b> Roofs near you are cut away, so every indoor fight stays in view.</li>
+        </ol>
+        <div class="story-bar" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="story-stage" aria-hidden="true">
+        <img class="sf sf1" src="img/story-1-map.webp" alt="" width="2000" height="1824" loading="lazy" decoding="async">
+        <img class="sf sf2" src="img/story-2-plan.webp" alt="" width="2000" height="1824" loading="lazy" decoding="async">
+        <img class="sf sf3" src="img/story-3-city.webp" alt="" width="2000" height="1824" loading="lazy" decoding="async">
+        <div class="stage-edge"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scenarios -->
+  <section class="scenarios scene" id="scenarios" data-scene="scenarios">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow amber">Scenarios</p>
+      <h2>Ask what you'd do.<br><span class="dim">Then see the answer play out.</span></h2>
+      <p class="lede">Set up a situation, write the question, and show the answer step by step. Play one to answer it yourself first: your moves stay on the map to compare.</p>
+    </div>
+    <div class="duo">
+      <figure class="card-shot q" data-reveal>
+        <img src="img/scenario-question.webp" alt="A scenario's question card over the 3D city." width="2000" height="1824" loading="lazy" decoding="async">
+        <figcaption><b>1</b> The question</figcaption>
+      </figure>
+      <figure class="card-shot a" data-reveal>
+        <img src="img/scenario-answer.webp" alt="The answer: arrows show each move, one hero goes up onto the bridge." width="2000" height="1824" loading="lazy" decoding="async">
+        <figcaption><b>2</b> The answer, step by step</figcaption>
+      </figure>
+    </div>
+    <ul class="ticks" data-reveal>
+      <li>Pieces glide, arrows show every move</li>
+      <li>Heroes stand on bridges and roofs</li>
+      <li>Share as a code, a link or a file</li>
+    </ul>
+  </section>
+
+  <!-- Features -->
+  <section class="features" id="features">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">Built for the match</p>
+      <h2>Everything on one board.</h2>
+    </div>
+    <div class="grid">
+      <article class="feat" data-reveal>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>
+        <h3>Every timer, live</h3>
+        <p>Camps, crates, healing bats, the Mid-Boss, the Urn and the Rift, with one soft cue before each spawn.</p>
+      </article>
+      <article class="feat wide" data-reveal>
+        <div>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><rect x="12" y="7" width="6" height="5" rx="1"/></svg>
+          <h3>Next Up, on top of the game</h3>
+          <p>A small card that floats above Deadlock in borderless windowed mode, without taking your mouse. Drag it as small as you like.</p>
+        </div>
+        <img src="img/nextup.webp" alt="The Next Up card: the next spawn and its countdown." width="536" height="580" loading="lazy" decoding="async">
+      </article>
+      <article class="feat" data-reveal>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>
+        <h3>Hotkeys in game</h3>
+        <p>Start the clock, mark the Mid-Boss or the Urn while Deadlock is in front. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd> starts the match.</p>
+      </article>
+      <article class="feat" data-reveal>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></svg>
+        <h3>Built from your install</h3>
+        <p>The 3D city is made on your PC from your own Deadlock files in about half a minute, and rebuilt after a patch.</p>
+      </article>
+      <article class="feat" data-reveal>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6"/></svg>
+        <h3>Lanes at a glance</h3>
+        <p>How far each lane is pushed, where the waves meet, and the trooper waves walking the real lane paths.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Safety -->
+  <section class="safe" id="safe">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">Safe by design</p>
+      <h2>It never touches the game.</h2>
+    </div>
+    <div class="trio">
+      <div data-reveal><h3>No memory reading, no overlay</h3><p>Macro Lab never reads the game's memory, never changes game files and never draws over the game. It's a separate map, like one on a second monitor.</p></div>
+      <div data-reveal><h3>No account, no tracking</h3><p>Nothing about you leaves your PC. The only thing it asks the internet for is Steam's public Deadlock news, to spot new patches.</p></div>
+      <div data-reveal><h3>No Valve files inside</h3><p>The download carries no Valve art, models or sounds. The 3D city is built from the Deadlock you already have, and stays on your PC.</p></div>
+    </div>
+  </section>
+
+  <!-- Download -->
+  <section class="download" id="download">
+    <div class="dl-card" data-reveal>
+      <img src="img/holoboard-256.png" alt="" width="88" height="88">
+      <h2>Macro Lab for Windows</h2>
+      <p class="meta"><span>Version <b data-release="version">0.2.0</b></span><span data-release="size">157 MB</span><span>Windows 10 and 11, 64-bit</span><span>Free</span></p>
+      <a class="btn btn-primary btn-big" data-release="url" href="https://github.com/ChandlerAColvin/macro-lab/releases/download/v0.2.0/MacroLab-Setup-0.2.0.exe" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Download Macro Lab</a>
+      <ol class="steps">
+        <li><b>Open the installer.</b> Windows may say <i>"Windows protected your PC"</i> because Macro Lab is new: click <b>More info</b>, then <b>Run anyway</b>.</li>
+        <li><b>It installs in seconds.</b> No admin password, and it adds Macro Lab to your desktop and Start menu.</li>
+        <li><b>The 3D city builds itself</b> from your Deadlock install the first time (about half a minute, and only once Deadlock is closed).</li>
+      </ol>
+      <p class="fine">Needs Deadlock from Steam for the 3D city; without it, the map works flat. SHA-256 <code data-release="sha">624e7160fdcd941c337449ad62651b6af8d684b2697f0ae67cf5fe28d0d2fab2</code></p>
+      <p class="fine">No Windows PC? <a href="https://chandleracolvin.github.io/deadlock-board/">Use the web board</a> (flat map, in any browser).</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-brand"><img src="img/holoboard-32.png" alt="" width="20" height="20">Macro Lab</div>
+  <p>Unofficial fan-made tool. Not affiliated with, endorsed or sponsored by Valve Corporation. Deadlock and Valve are trademarks of Valve Corporation.</p>
+  <p>Built with three.js, glTF Transform, meshoptimizer, ValveResourceFormat, Electron and .NET (open source; licences included with the app).</p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
