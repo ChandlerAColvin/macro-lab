@@ -50,7 +50,7 @@ kbd { font: 600 13px var(--ui); background: #141c25; border: 1px solid #263342; 
 .hero { padding: 132px 20px 40px; text-align: center; position: relative; }
 .hero::before { content: ""; position: absolute; inset: 0 0 auto; height: 900px; background: linear-gradient(0deg, var(--bg) 4%, #060c0bb0 45%, #060c0b99), url(img/night.jpg) 50% 100% / cover; -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent); pointer-events: none; }   /* the Brooklyn Bridge on a rainy night: the look shared with the app */
 .hero-copy { position: relative; max-width: 860px; margin: 0 auto; }
-.hero-icon { margin: 0 auto 22px; border-radius: 24px; filter: drop-shadow(0 18px 40px rgba(79, 227, 255, .28)); animation: float 7s ease-in-out infinite; }
+.hero-icon { margin: 0 auto 22px; border-radius: 24px; filter: drop-shadow(0 18px 40px rgba(233, 169, 78, .26)); animation: float 7s ease-in-out infinite; }
 @keyframes float { 50% { transform: translateY(-8px); } }
 h1 { font-size: clamp(58px, 10vw, 132px); line-height: 1; font-family: Georgia, serif; font-weight: 700; letter-spacing: -.03em; background: linear-gradient(180deg, #fffaf0 35%, #ecd09a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em; }
 .tagline { margin: 14px 0 10px; font: 600 clamp(24px, 3vw, 34px)/1.2 var(--disp); letter-spacing: -.02em; }
