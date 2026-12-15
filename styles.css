@@ -1,7 +1,7 @@
 /* Macro Lab download page. Calm black, one cyan accent, amber for scenarios. Motion only with transform/opacity, and
    none at all for people who ask their system for less motion. */
 :root {
-  --bg: #050709; --bg2: #0a0f14; --ink: #f4f7fa; --mu: #8d99a8; --mu2: #5d6876; --line: #1a232d;
+  --bg: #060c0b; --bg2: #0b1614; --ink: #f7f4ea; --mu: #97a9a3; --mu2: #667a73; --line: #1d2f2a; --gold: #e3be7c;
   --acc: #4fe3ff; --acc2: #2fb8d9; --amber: #f0a63c;
   --ui: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --disp: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
@@ -37,8 +37,8 @@ kbd { font: 600 13px var(--ui); background: #141c25; border: 1px solid #263342; 
 .btn-big { padding: 17px 34px; font-size: 19px; }
 
 /* ---------- nav ---------- */
-.nav { position: fixed; inset: 0 0 auto; z-index: 50; height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 max(20px, calc((100vw - 1120px) / 2)); background: rgba(5, 7, 9, .55); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); border-bottom: 1px solid transparent; transition: border-color .3s, background .3s; }
-.nav.scrolled { border-bottom-color: var(--line); background: rgba(5, 7, 9, .78); }
+.nav { position: fixed; inset: 0 0 auto; z-index: 50; height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 max(20px, calc((100vw - 1120px) / 2)); background: rgba(6, 12, 11, .55); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); border-bottom: 1px solid transparent; transition: border-color .3s, background .3s; }
+.nav.scrolled { border-bottom-color: var(--line); background: rgba(6, 12, 11, .82); }
 .nav-brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font: 650 17px var(--disp); }
 .nav-brand:hover { text-decoration: none; }
 .nav-brand img { border-radius: 7px; }
@@ -48,11 +48,11 @@ kbd { font: 600 13px var(--ui); background: #141c25; border: 1px solid #263342; 
 
 /* ---------- hero ---------- */
 .hero { padding: 132px 20px 40px; text-align: center; position: relative; }
-.hero::before { content: ""; position: absolute; inset: 0 0 auto; height: 900px; background: radial-gradient(60% 50% at 50% 0%, rgba(79, 227, 255, .13), transparent 70%); pointer-events: none; }
+.hero::before { content: ""; position: absolute; inset: 0 0 auto; height: 900px; background: linear-gradient(0deg, var(--bg) 4%, #060c0bb0 45%, #060c0b99), url(img/night.jpg) 50% 100% / cover; -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent); pointer-events: none; }   /* the Brooklyn Bridge on a rainy night: the look shared with the app */
 .hero-copy { position: relative; max-width: 860px; margin: 0 auto; }
 .hero-icon { margin: 0 auto 22px; border-radius: 24px; filter: drop-shadow(0 18px 40px rgba(79, 227, 255, .28)); animation: float 7s ease-in-out infinite; }
 @keyframes float { 50% { transform: translateY(-8px); } }
-h1 { font-size: clamp(64px, 11vw, 148px); line-height: .95; font-weight: 750; letter-spacing: -.045em; background: linear-gradient(180deg, #ffffff 30%, #9fdcea 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em; }
+h1 { font-size: clamp(58px, 10vw, 132px); line-height: 1; font-family: Georgia, serif; font-weight: 700; letter-spacing: -.03em; background: linear-gradient(180deg, #fffaf0 35%, #ecd09a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em; }
 .tagline { margin: 14px 0 10px; font: 600 clamp(24px, 3vw, 34px)/1.2 var(--disp); letter-spacing: -.02em; }
 .hero .lede { margin: 0 auto; }
 .cta { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 14px 22px; margin: 34px 0 18px; }
@@ -87,7 +87,7 @@ h1 { font-size: clamp(64px, 11vw, 148px); line-height: .95; font-weight: 750; le
 .sf1 { opacity: var(--o1, 1); transform: scale(var(--s1, 1)); }
 .sf2 { opacity: var(--o2, 0); transform: scale(var(--s2, 1)); }
 .sf3 { opacity: var(--o3, 0); transform: scale(var(--s3, 1)); }
-.stage-edge { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 80px 10px rgba(5, 7, 9, .55); pointer-events: none; }
+.stage-edge { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 80px 10px rgba(6, 12, 11, .55); pointer-events: none; }
 
 /* ---------- sections ---------- */
 .scenarios, .features, .safe { padding: 140px max(20px, calc((100vw - 1120px) / 2)); }
