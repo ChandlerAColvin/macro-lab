@@ -1,4 +1,4 @@
-/* Macro Lab download page. Calm black, one cyan accent, amber for scenarios. Motion only with transform/opacity, and
+/* Macro Lab download page. Calm black, one cyan accent, amber for the layers. Motion only with transform/opacity, and
    none at all for people who ask their system for less motion. */
 :root {
   --bg: #060c0b; --bg2: #0b1614; --ink: #f7f4ea; --mu: #97a9a3; --mu2: #667a73; --line: #1d2f2a; --gold: #e3be7c;
