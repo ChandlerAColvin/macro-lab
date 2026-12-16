@@ -1,77 +1,59 @@
-// Macro Lab download page: scroll-linked motion. Each scene's progress follows the scroll through a short ease
-// (so wheel steps glide instead of jumping), and only transform/opacity change. No scroll hijacking: the page scrolls
-// natively. With "reduce motion" on, everything is shown as is.
+// Sixth Borough. Two things the stylesheet can't do: the eye looks at the mouse, and the mouse wheel glides instead of stepping.
+// Everything tied to the scroll position is in styles.css. Without this file the page works the same, only plainer.
 (function () {
   'use strict';
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-  const smooth = t => t * t * (3 - 2 * t);
-  const nav = document.getElementById('nav');
+  const $ = s => document.querySelector(s), root = document.documentElement;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-  // Reveal as things come into view.
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
-  document.querySelectorAll('[data-reveal]').forEach(el => (reduce ? el.classList.add('in') : io.observe(el)));
-
-  // The statement lights up word by word.
-  const words = document.querySelector('.words');
-  const HI = new Set(['3D.', 'timers', 'Lanes', 'Pieces', 'city']);
-  if (words) words.innerHTML = words.textContent.trim().split(/\s+/).map(w => `<span${HI.has(w) ? ' class="hi"' : ''}>${w}</span> `).join('');
-  const wordEls = words ? [...words.querySelectorAll('span')] : [];
-
-  const scenes = [...document.querySelectorAll('[data-scene]')].map(el => ({ el, kind: el.dataset.scene, target: 0, cur: 0 }));
-  const storySteps = [...document.querySelectorAll('.story-steps li')];
-  const stage = document.querySelector('.story-stage');
-
-  // Progress of a scene for the current scroll position.
-  function measure(s) {
-    const r = s.el.getBoundingClientRect(), vh = innerHeight;
-    if (s.kind === 'hero') return clamp(-r.top / (vh * 0.55));                         // settles flat as you start scrolling
-    if (s.kind === 'story') return clamp(-r.top / Math.max(1, r.height - vh));          // through the pinned section
-    if (s.kind === 'words') return clamp((vh * 0.85 - r.top) / (r.height * 0.75));
-    return clamp((vh - r.top) / (vh + r.height));
-  }
-  function apply(s, p) {
-    s.el.style.setProperty('--p', p.toFixed(4));
-    if (s.kind === 'words') {
-      const n = Math.round(p * wordEls.length * 1.08);
-      wordEls.forEach((w, i) => w.classList.toggle('lit', i < n));
-    } else if (s.kind === 'story' && stage) {
-      // Three frames: the map pushes in and fades to the floor plan, which fades to the 3D city settling into place.
-      const a = smooth(clamp((p - 0.22) / 0.16)), b = smooth(clamp((p - 0.58) / 0.16));
-      stage.style.setProperty('--o1', (1 - a).toFixed(3));
-      stage.style.setProperty('--s1', (1 + 0.55 * smooth(clamp(p / 0.38))).toFixed(4));
-      stage.style.setProperty('--o2', (a * (1 - b)).toFixed(3));
-      stage.style.setProperty('--s2', (1.08 - 0.08 * a + 0.12 * b).toFixed(4));
-      stage.style.setProperty('--o3', b.toFixed(3));
-      stage.style.setProperty('--s3', (1.12 - 0.12 * smooth(clamp((p - 0.58) / 0.42))).toFixed(4));
-      const step = p < 0.3 ? 0 : p < 0.66 ? 1 : 2;
-      storySteps.forEach((li, i) => li.classList.toggle('on', i === step));
-    }
+  // ---------- the iris follows the mouse, slowly ----------
+  const iris = $('.iris'), eye = $('.eye');
+  if (matchMedia('(pointer: fine)').matches) {
+    let tx = 0, ty = 0, x = 0, y = 0, on = false;
+    const look = () => {
+      x += (tx - x) * .07; y += (ty - y) * .07;
+      iris.style.transform = `translate3d(${x.toFixed(2)}%, ${y.toFixed(2)}%, 0)`;
+      on = Math.abs(tx - x) + Math.abs(ty - y) > .05; if (on) requestAnimationFrame(look);
+    };
+    addEventListener('pointermove', e => {
+      if (calm.matches || scrollY > innerHeight * .8) return;
+      const b = eye.getBoundingClientRect(), dx = (e.clientX - b.left - b.width / 2) / innerWidth, dy = (e.clientY - b.top - b.height * .66) / innerHeight;
+      tx = Math.max(-1, Math.min(1, dx * 2)) * 17; ty = Math.max(-1, Math.min(1, dy * 2)) * 8;
+      if (!on) { on = true; requestAnimationFrame(look); }
+    }, { passive: true });
   }
 
-  let running = false;
-  function frame() {
-    let moving = false;
-    for (const s of scenes) {
-      s.target = measure(s);
-      const d = s.target - s.cur;
-      s.cur = Math.abs(d) < 0.0005 ? s.target : s.cur + d * 0.14;          // the glide
-      if (s.cur !== s.target) moving = true;
-      apply(s, s.cur);
-    }
-    nav.classList.toggle('scrolled', scrollY > 10);
-    running = moving;
-    if (moving) requestAnimationFrame(frame);
+  // ---------- gliding ----------
+  // The page follows its target like something with weight: it speeds up and slows down, it never jumps. Touch, touchpads, the
+  // keyboard and the scroll bar stay the browser's own.
+  const GLIDE = 11;                                        // how quickly it follows (bigger is quicker)
+  let goal = 0, pos = 0, speed = 0, last = 0, going = false, fine = 0;
+  const most = () => root.scrollHeight - innerHeight;
+  function glide(t) {
+    const dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
+    const d = pos - goal, e = Math.exp(-GLIDE * dt), v = (speed + GLIDE * d) * dt;      // a critically damped spring, solved exactly
+    pos = goal + (d + v) * e; speed = (speed - GLIDE * v) * e;
+    if (Math.abs(pos - goal) < .4 && Math.abs(speed) < 12) { pos = goal; going = false; }
+    scrollTo(0, pos); if (going) requestAnimationFrame(glide);
   }
-  const kick = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
-  if (reduce) {
-    for (const s of scenes) apply(s, s.kind === 'words' ? 1 : s.kind === 'hero' ? 1 : measure(s));
-    addEventListener('scroll', () => { for (const s of scenes) if (s.kind === 'story') apply(s, measure(s)); nav.classList.toggle('scrolled', scrollY > 10); }, { passive: true });
-  } else {
-    addEventListener('scroll', kick, { passive: true });
-    addEventListener('resize', kick);
-    kick();
+  function go(y) {
+    if (!going) { pos = scrollY; speed = 0; last = performance.now(); going = true; requestAnimationFrame(glide); }
+    goal = Math.max(0, Math.min(most(), y));
   }
+  addEventListener('wheel', e => {
+    if (calm.matches || e.ctrlKey || e.shiftKey || e.deltaX) return;
+    const d = e.deltaMode === 1 ? e.deltaY * 34 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
+    if (Math.abs(d) < 50 || d % 1) { fine = e.timeStamp; going = false; return; }       // a touchpad: already smooth
+    if (e.timeStamp - fine < 400) return;
+    e.preventDefault(); go((going ? goal : scrollY) + d);
+  }, { passive: false });
+  for (const k of ['pointerdown', 'keydown', 'touchstart']) addEventListener(k, () => { going = false; }, { passive: true });
+
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'), to = a && document.getElementById(a.hash.slice(1));
+    if (!to || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); history.pushState(null, '', a.hash);
+    const y = to.id === 'top' ? 0 : to.getBoundingClientRect().top + scrollY - (to.id === 'downloads' ? -30 : 10);
+    if (calm.matches) scrollTo(0, y); else go(y);
+    to.setAttribute('tabindex', '-1'); to.focus({ preventScroll: true });
+  });
 })();

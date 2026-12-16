@@ -3,183 +3,133 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Macro Lab: decision trainer and tactics map for Deadlock</title>
-<meta name="description" content="A tactical map for Deadlock with spawn timers, hero pieces and one-click maps of camps, boxes and healing bats. Build a 3D city from your Steam install. Free for Windows.">
-<meta name="theme-color" content="#060c0b">
-<meta property="og:title" content="Macro Lab: decision trainer for Deadlock">
-<meta property="og:description" content="Spawn timers, a 3D map and one-click maps of camps, boxes and healing bats. Free for Windows.">
-<meta property="og:image" content="img/app-hero.webp">
+<title>Sixth Borough: Macro Lab, Mod Vault and Drawing Board for Windows</title>
+<meta name="description" content="Three free Windows programs: Macro Lab, a tactics map for Deadlock. Mod Vault, a switchboard for your Deadlock mods. Drawing Board, an endless whiteboard.">
+<meta name="theme-color" content="#080a09">
+<meta property="og:title" content="Sixth Borough">
+<meta property="og:description" content="Macro Lab, Mod Vault and Drawing Board. Three free programs for Windows.">
+<meta property="og:image" content="https://chandleracolvin.github.io/macro-lab/img/og.jpg">
 <meta property="og:type" content="website">
-<link rel="icon" href="img/holoboard-small.svg" type="image/svg+xml">
-<link rel="icon" href="img/holoboard-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="img/holoboard-256.png">
+<link rel="icon" href="img/eye.svg" type="image/svg+xml">
+<link rel="icon" href="img/eye-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/lab-256.png">
 <link rel="stylesheet" href="styles.css">
+<link rel="preload" as="image" href="img/eye-front.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/eye-iris.webp" fetchpriority="high">
 </head>
 <body>
 
-<header class="nav" id="nav">
-  <a class="nav-brand" href="#top"><img src="img/holoboard-64.png" alt="" width="28" height="28">Macro Lab</a>
-  <nav class="nav-links" aria-label="Sections">
-    <a href="#city">3D city</a>
-    <a href="#layers">Layers</a>
-    <a href="#features">Features</a>
-    <a href="#safe">Safety</a>
+<header class="nav">
+  <a class="brand" href="#top"><img src="img/eye.svg" alt="" width="30" height="30">Sixth Borough</a>
+  <nav aria-label="Programs">
+    <a href="#macro-lab">Macro Lab</a>
+    <a href="#mod-vault">Mod Vault</a>
+    <a href="#drawing-board">Drawing Board</a>
   </nav>
-  <a class="btn btn-small" href="#download">Download</a>
+  <a class="btn" href="#downloads">Downloads</a>
 </header>
 
 <main id="top">
-  <!-- Hero: the product, then the app itself, tilted, settling flat as you scroll -->
-  <section class="hero scene" data-scene="hero">
-    <div class="hero-copy">
-      <img class="hero-icon" src="img/holoboard-256.png" alt="" width="104" height="104">
-      <p class="eyebrow">Decision trainer for Deadlock</p>
-      <h1>Macro Lab</h1>
-      <p class="tagline">See the fight before it happens.</p>
-      <p class="lede">Set up a fight, move heroes like chess pieces and compare your play with a teammate's. Zoom in to see the city in 3D.</p>
-      <div class="cta">
-        <a class="btn btn-primary" href="#download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Download for Windows</a>
-        <a class="btn btn-ghost" href="#city">See how it works</a>
-      </div>
-      <p class="meta"><span>Free</span><span>Version <b data-release="version">0.7.1</b></span><span data-release="size">168 MB</span><span>Windows 10 and 11</span></p>
-    </div>
-    <div class="hero-shot">
-      <div class="glow" aria-hidden="true"></div>
-      <figure class="frame">
-        <img src="img/app-hero.webp" alt="Macro Lab at 9:50: gold rings mark the Soul Urn and the bridge buffs, with the next spawn timers beside the map." width="3200" height="1920" fetchpriority="high">
-      </figure>
-    </div>
-  </section>
-
-  <!-- A statement that lights up word by word as you scroll -->
-  <section class="statement scene" data-scene="words">
-    <p class="words">Spawn timers that count for you. Lanes you can read at a glance. Pieces you drag to show the play. And when you zoom in, the whole city rises in 3D.</p>
-  </section>
-
-  <!-- The scroll story: the same spot as a map, a floor plan, then the city -->
-  <section class="story scene" id="city" data-scene="story">
-    <div class="story-pin">
-      <div class="story-copy">
-        <p class="eyebrow">Zoom in</p>
-        <h2 class="story-title">From map<br>to hologram.</h2>
-        <ol class="story-steps">
-          <li class="on"><b>Start wide.</b> See all three lanes, check objectives and plan your next rotation.</li>
-          <li><b>Detail floods in.</b> Walls, obstacles, tanks and bridges, drawn from the real level.</li>
-          <li><b>Tilt into 3D.</b> Nearby roofs fade to reveal streets and rooms below.</li>
-        </ol>
-        <div class="story-bar" aria-hidden="true"><i></i></div>
-      </div>
-      <div class="story-stage" aria-hidden="true">
-        <img class="sf sf1" src="img/story-1-map.webp" alt="" width="2000" height="1824" loading="lazy" decoding="async">
-        <img class="sf sf2" src="img/story-2-plan.webp" alt="" width="2000" height="1824" loading="lazy" decoding="async">
-        <img class="sf sf3" src="img/story-3-city.webp" alt="" width="2000" height="1824" loading="lazy" decoding="async">
-        <div class="stage-edge"></div>
+  <section class="hero">
+    <!-- The eye of Macro Lab's icon. It opens when the page loads, follows the mouse, and shuts as you scroll on. -->
+    <div class="eye" aria-hidden="true">
+      <img class="rays" src="img/eye-rays.webp" alt="" width="1600" height="1179">
+      <div class="lids">
+        <div class="ball"><img class="iris" src="img/eye-iris.webp" alt="" width="840" height="840"></div>
+        <img class="front" src="img/eye-front.webp" alt="" width="1600" height="1179">
       </div>
     </div>
-  </section>
-
-  <!-- One set of icons at a time -->
-  <section class="scenarios scene" id="layers" data-scene="scenarios">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow amber">Layers</p>
-      <h2>One thing at a time.<br><span class="dim">So you actually remember it.</span></h2>
-      <p class="lede">One click shows only the camps, boxes, healing bats or steam vents, on a plain map with the buildings in green. One more click and the whole board is back.</p>
-    </div>
-    <div class="duo">
-      <figure class="card-shot q" data-reveal>
-        <img src="img/layers-camps.webp" alt="A plain map with only the jungle camps, ringed in green, amber and red by difficulty." width="2000" height="1824" loading="lazy" decoding="async">
-        <figcaption><b>2</b> Camps, by difficulty</figcaption>
-      </figure>
-      <figure class="card-shot a" data-reveal>
-        <img src="img/layers-bats.webp" alt="The same map with only the 36 healing bats." width="2000" height="1824" loading="lazy" decoding="async">
-        <figcaption><b>4</b> Healing bats</figcaption>
-      </figure>
-    </div>
-    <ul class="ticks" data-reveal>
-      <li>See who gets there first, and the way they walk</li>
-      <li>The next objective lights up 15 seconds before it appears</li>
-      <li>Heroes stand on bridges and roofs</li>
-      <li>Put your own names over the pieces</li>
-    </ul>
-  </section>
-
-  <!-- Features -->
-  <section class="features" id="features">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">Built for the match</p>
-      <h2>Plan the next move.</h2>
-    </div>
-    <div class="grid">
-      <article class="feat" data-reveal>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>
-        <h3>Spawn reminders</h3>
-        <p>Start the clock and mark clears as they happen. Choose a soft cue or a spoken reminder for the events you care about. Pick your lane and it also tells you when to leave for the Urn.</p>
-      </article>
-      <article class="feat wide" data-reveal>
-        <div>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><rect x="12" y="7" width="6" height="5" rx="1"/></svg>
-          <h3>Next Up in a separate window</h3>
-          <p>Move or resize the countdown anywhere on your desktop. In borderless windowed mode, it can stay above Deadlock.</p>
-        </div>
-        <img src="img/nextup.webp" alt="The Next Up card: the next spawn and its countdown." width="536" height="580" loading="lazy" decoding="async">
-      </article>
-      <article class="feat" data-reveal>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>
-        <h3>Hotkeys in game</h3>
-        <p>Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd> to start or pause the clock. Mark a Mid-Boss kill or an Urn pickup without switching windows.</p>
-      </article>
-      <article class="feat" data-reveal>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></svg>
-        <h3>Built from your install</h3>
-        <p>Macro Lab builds the 3D city on your PC using your Steam copy of Deadlock. It rebuilds the city when the map changes.</p>
-      </article>
-      <article class="feat" data-reveal>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6"/></svg>
-        <h3>Lanes at a glance</h3>
-        <p>How far each lane is pushed, where the waves meet, and the trooper waves walking the real lane paths.</p>
-      </article>
+    <svg width="0" height="0" aria-hidden="true"><clipPath id="lid" clipPathUnits="objectBoundingBox"><path d="M0 .5C.1852 .123 .3472 0 .5 0S.8148 .123 1 .5C.8148 .877 .6528 1 .5 1S.1852 .877 0 .5Z"/></clipPath></svg>
+    <h1>Keep an eye on the city.</h1>
+    <p class="lede">Three free programs for Windows. Two for Deadlock, one for everything else on your mind.</p>
+    <div class="pick">
+      <a href="#macro-lab"><img src="img/lab.svg" alt="" width="52" height="52"><span><b>Macro Lab</b>Tactics map</span></a>
+      <a href="#mod-vault"><img src="img/vault.svg" alt="" width="52" height="52"><span><b>Mod Vault</b>Mod switchboard</span></a>
+      <a href="#drawing-board"><img src="img/board.svg" alt="" width="52" height="52"><span><b>Drawing Board</b>Endless whiteboard</span></a>
     </div>
   </section>
 
-  <!-- Safety -->
-  <section class="safe" id="safe">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">Privacy and game files</p>
-      <h2>A separate app on your PC.</h2>
+  <!-- Macro Lab -->
+  <section class="program" id="macro-lab">
+    <div class="head rise">
+      <h2>Macro Lab</h2>
+      <p class="lede">A tactics map for Deadlock. It counts down every spawn, and you move the heroes to show the play.</p>
+      <p class="get"><a class="btn solid" data-release="lab.url" href="https://github.com/ChandlerAColvin/macro-lab/releases/download/v0.7.1/MacroLab-Setup-0.7.1.exe">Download</a><span>Version <span data-release="lab.version">0.7.1</span>, <span data-release="lab.size">168 MB</span></span></p>
     </div>
-    <div class="trio">
-      <div data-reveal><h3>No memory reading, no overlay</h3><p>Macro Lab never reads the game's memory, changes its files or draws inside it. You start the clock yourself, and Next Up is an ordinary window you can put anywhere.</p></div>
-      <div data-reveal><h3>No account, no tracking</h3><p>Your board and settings stay on your PC. The app only goes online to check Steam's public Deadlock news for patches.</p></div>
-      <div data-reveal><h3>Your own city model</h3><p>The installer ships without Valve art, models or sounds. Your city model is built locally and stays on your PC.</p></div>
-    </div>
+    <figure class="shot rise"><img src="img/lab-1200.webp" srcset="img/lab-1200.webp 1200w, img/lab-2400.webp 2400w" sizes="(max-width: 1260px) 92vw, max(1160px, 62vw)" alt="Macro Lab at 9:50 in a match: the map with both teams, spawn countdowns on the left and the next objective on the right." width="2400" height="1440" loading="lazy" decoding="async"></figure>
   </section>
 
-  <!-- Download -->
-  <section class="download" id="download">
-    <div class="dl-card" data-reveal>
-      <img src="img/holoboard-256.png" alt="" width="88" height="88">
-      <h2>Macro Lab for Windows</h2>
-      <p class="meta"><span>Version <b data-release="version">0.7.1</b></span><span data-release="size">168 MB</span><span>Windows 10 and 11, 64-bit</span><span>Free</span></p>
-      <a class="btn btn-primary btn-big" data-release="url" href="https://github.com/ChandlerAColvin/macro-lab/releases/download/v0.7.1/MacroLab-Setup-0.7.1.exe" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Download Macro Lab</a>
-      <ol class="steps">
-        <li><b>Check your download.</b> Compare the file's SHA-256 with the value below. If they differ, leave the installer closed.</li>
-        <li><b>Run the installer.</b> Windows may say <i>"Windows protected your PC"</i>, because Macro Lab isn't signed with a paid certificate. If the SHA-256 matches, click <b>More info</b>, then <b>Run anyway</b>. No admin password needed.</li>
-        <li><b>Close Deadlock to build the city.</b> Zoom into a lane when the model is ready. You can use the flat map without a Steam install.</li>
+  <section class="story" aria-label="From the map to the city">
+    <div class="stage">
+      <ol>
+        <li><h3>See the whole map</h3><p>Three lanes, every camp, and who gets there first.</p></li>
+        <li><h3>Show only what you need</h3><p>One click leaves just the camps, boxes, healing bats or vents.</p></li>
+        <li><h3>Zoom in</h3><p>The map becomes a floor plan, roof by roof.</p></li>
+        <li><h3>Keep going</h3><p>The city stands up in 3D, built on your PC from your own copy of Deadlock.</p></li>
       </ol>
-      <p class="fine">Installer SHA-256 <code data-release="sha">70df1c2247fcbc92681f2babc61171b7f1be8eafea3e0ebd5c954b78324be274</code></p>
-      <details class="fine">
-        <summary>How do I check the file?</summary>
-        <p>In PowerShell, type <code>Get-FileHash -Algorithm SHA256 -LiteralPath</code> followed by a space and the installer's full path in quotes. Press Enter. Compare the hash with the value above. Capitalization doesn't matter.</p>
-      </details>
-      <p class="fine">Prefer the flat map? <a href="https://chandleracolvin.github.io/deadlock-board/">Open the web board</a> in Chrome or Edge.</p>
+      <div class="frames">
+        <img src="img/map-900.webp" srcset="img/map-900.webp 900w, img/map-1600.webp 1600w" sizes="(max-width: 820px) 92vw, max(760px, 48vw)" alt="The whole map with lanes, camps and heroes." width="1600" height="1459" loading="lazy" decoding="async">
+        <img src="img/camps-900.webp" srcset="img/camps-900.webp 900w, img/camps-1600.webp 1600w" sizes="(max-width: 820px) 92vw, max(760px, 48vw)" alt="The same map with only the jungle camps." width="1600" height="1459" loading="lazy" decoding="async">
+        <img src="img/plan-900.webp" srcset="img/plan-900.webp 900w, img/plan-1600.webp 1600w" sizes="(max-width: 820px) 92vw, max(760px, 48vw)" alt="One block from above, as a floor plan." width="1600" height="1459" loading="lazy" decoding="async">
+        <img src="img/city-900.webp" srcset="img/city-900.webp 900w, img/city-1600.webp 1600w" sizes="(max-width: 820px) 92vw, max(760px, 48vw)" alt="The same block as a 3D city with towers and heroes on the streets." width="1600" height="1459" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </section>
+
+  <section class="facts">
+    <div class="rise"><h3>Keep the countdown in sight</h3><p>The next spawn gets its own small window. In borderless mode it can stay above the game.</p></div>
+    <div class="rise"><h3>Hotkeys while you play</h3><p>Start the clock or mark a Mid-Boss kill without leaving the match.</p></div>
+    <div class="rise"><h3>Never touches the game</h3><p>It doesn't read the game's memory, change its files or draw over it.</p></div>
+  </section>
+
+  <!-- Mod Vault -->
+  <section class="program side" id="mod-vault">
+    <div class="head rise">
+      <h2>Mod Vault</h2>
+      <p class="lede">A switch for every Deadlock mod. Pick a set, press Launch, play.</p>
+      <ul>
+        <li><b>Drop in and switch on.</b> Drag a .vpk file onto the window. Mods from Deadlock Mod Manager show up by themselves.</li>
+        <li><b>Outdated mods stay out.</b> A rules mod older than the last update can crash the game, so it waits for a new version.</li>
+        <li><b>Back to normal afterwards.</b> When Deadlock closes, your original game settings return.</li>
+      </ul>
+      <p class="get"><a class="btn solid" data-release="vault.url" href="https://github.com/ChandlerAColvin/macro-lab/releases/download/mod-vault-1.0.0/ModVault-1.0.0.exe">Download</a><span>Version <span data-release="vault.version">1.0.0</span>, <span data-release="vault.size">59 MB</span></span></p>
+    </div>
+    <figure class="shot rise"><img src="img/vault-1040.webp" srcset="img/vault-1040.webp 1040w, img/vault-2080.webp 2080w" sizes="(max-width: 1000px) 92vw, max(700px, 38vw)" alt="Mod Vault with seven example mods, five of them switched on." width="2080" height="1600" loading="lazy" decoding="async"></figure>
+  </section>
+
+  <!-- Drawing Board -->
+  <section class="program" id="drawing-board">
+    <div class="head rise">
+      <h2>Drawing Board</h2>
+      <p class="lede">A whiteboard without edges. Write, draw, drop in pictures, and play YouTube videos right next to your notes.</p>
+      <p class="get"><a class="btn solid" data-release="board.url" href="https://github.com/ChandlerAColvin/macro-lab/releases/download/drawing-board-1.0.1/DrawingBoard-Setup-1.0.1.exe">Download</a><span>Version <span data-release="board.version">1.0.1</span>, <span data-release="board.size">116 MB</span></span></p>
+    </div>
+    <figure class="shot rise"><img src="img/board-1200.webp" srcset="img/board-1200.webp 1200w, img/board-2400.webp 2400w" sizes="(max-width: 1260px) 92vw, max(1160px, 62vw)" alt="A board planning a short film: a title, sticky notes, three scenes joined by arrows, a to-do list and a picture." width="2400" height="1440" loading="lazy" decoding="async"></figure>
+    <div class="facts">
+      <div class="rise"><h3>Put anything anywhere</h3><p>Text in any font, sticky notes, shapes, arrows, to-do lists and neon signs.</p></div>
+      <div class="rise"><h3>Present it</h3><p>Draw a frame around a part and it becomes a slide. F5 starts the show.</p></div>
+      <div class="rise"><h3>Your files</h3><p>Boards are plain files in your Documents folder. No account.</p></div>
+    </div>
+  </section>
+
+  <!-- Downloads -->
+  <section class="downloads" id="downloads">
+    <h2>Downloads</h2>
+    <p class="lede">Free, for Windows 10 and 11 (64-bit).</p>
+    <div class="row rise"><img src="img/lab.svg" alt="" width="64" height="64"><div><h3>Macro Lab <span data-release="lab.version">0.7.1</span></h3><p>Installer, <span data-release="lab.size">168 MB</span>. No Windows? <a href="https://chandleracolvin.github.io/deadlock-board/">Use the flat map in your browser</a>.</p><details><summary>Check the file</summary><p>SHA-256 <code data-release="lab.sha">70df1c2247fcbc92681f2babc61171b7f1be8eafea3e0ebd5c954b78324be274</code></p></details></div><a class="btn solid" data-release="lab.url" href="https://github.com/ChandlerAColvin/macro-lab/releases/download/v0.7.1/MacroLab-Setup-0.7.1.exe" aria-label="Download Macro Lab">Download</a></div>
+    <div class="row rise"><img src="img/vault.svg" alt="" width="64" height="64"><div><h3>Mod Vault <span data-release="vault.version">1.0.0</span></h3><p>One file, <span data-release="vault.size">59 MB</span>. Nothing to install. Needs Deadlock from Steam.</p><details><summary>Check the file</summary><p>SHA-256 <code data-release="vault.sha">f7be22464dddea659698cbcb33fdc22eee59299e362e1ea4851d614931e96432</code></p></details></div><a class="btn solid" data-release="vault.url" href="https://github.com/ChandlerAColvin/macro-lab/releases/download/mod-vault-1.0.0/ModVault-1.0.0.exe" aria-label="Download Mod Vault">Download</a></div>
+    <div class="row rise"><img src="img/board.svg" alt="" width="64" height="64"><div><h3>Drawing Board <span data-release="board.version">1.0.1</span></h3><p>Installer, <span data-release="board.size">116 MB</span>.</p><details><summary>Check the file</summary><p>SHA-256 <code data-release="board.sha">dc54c6bcc0008c6576db0e08084a52073edf5d4b689aa5553bf04e4cce1831be</code></p></details></div><a class="btn solid" data-release="board.url" href="https://github.com/ChandlerAColvin/macro-lab/releases/download/drawing-board-1.0.1/DrawingBoard-Setup-1.0.1.exe" aria-label="Download Drawing Board">Download</a></div>
+    <div class="notes rise">
+      <div><h3>If Windows warns you</h3><p>The programs aren't signed with a paid certificate, so Windows may say it protected your PC. In PowerShell, <code>Get-FileHash</code> and the file's path give its SHA-256. If it matches the one here, choose More info, then Run anyway.</p></div>
+      <div><h3>About mods</h3><p>Valve doesn't officially support them, so use them at your own risk. While you play, Mod Vault changes one Deadlock settings file, <code>gameinfo.gi</code>, and keeps a backup.</p></div>
+      <div><h3>No tracking</h3><p>Your data stays on your PC. Macro Lab checks Steam for patch news. Drawing Board goes online only for videos and links you add.</p></div>
     </div>
   </section>
 </main>
 
-<footer class="foot">
-  <div class="foot-brand"><img src="img/holoboard-32.png" alt="" width="20" height="20">Macro Lab</div>
-  <p>Unofficial fan-made tool. Not affiliated with, endorsed or sponsored by Valve Corporation. Deadlock and Valve are trademarks of Valve Corporation.</p>
-  <p>Built with three.js, glTF Transform, meshoptimizer, ValveResourceFormat, Electron and .NET (open source; licences included with the app).</p>
+<footer>
+  <p>Unofficial fan-made programs, not affiliated with or endorsed by Valve Corporation. Deadlock and Valve are trademarks of Valve Corporation.</p>
+  <p>Mod Vault's pictures, recoloured and cropped: Empire State Building by Yilei (Jerry) Bao on Unsplash, and <a href="https://commons.wikimedia.org/wiki/File:Manhattanhenge_2019_July_12.jpg">Manhattanhenge 2019 July 12</a> by tonynetone, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Mod Vault includes .NET by the .NET Foundation (MIT licence). The other two bring the licences of their open-source parts with the installer.</p>
 </footer>
 
 <script src="main.js"></script>
